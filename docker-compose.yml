@@ -1,0 +1,17 @@
+services:
+  manifiestos:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+      # http://localhost no es HTTPS; en un despliegue real (Fly/Render/Railway)
+      # quita esta línea para que la cookie de sesión sea Secure por defecto.
+      - COOKIE_SECURE=false
+    volumes:
+      - manifiestos-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  manifiestos-data:

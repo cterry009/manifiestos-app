@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/data
+backend/uvicorn.log
+backend/uvicorn_v2.log
+backend/vite_spec.log
+backend/__pycache__
+backend/tessdata
+**/.git
