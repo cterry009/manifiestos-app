@@ -220,7 +220,7 @@ export default function Dashboard({ manifiestos, filters, onFiltersChange, onCha
                 <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                 <XAxis dataKey="mes" />
                 <YAxis tickFormatter={(v) => `${(v / 1_000_000).toFixed(0)}M`} />
-                <Tooltip formatter={(value: number) => money(value)} />
+                <Tooltip formatter={(value) => money(Number(value))} />
                 <Legend />
                 <Bar dataKey="valor_total" name="Valor total" fill="#c2410c" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="valor_anticipo" name="Anticipo" fill="#fb923c" radius={[4, 4, 0, 0]} />
