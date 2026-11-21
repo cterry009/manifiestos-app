@@ -7,3 +7,7 @@ backend/static/
 .env
 .env.*
 !.env.example
+
+# Entorno local para correr las pruebas
+.venv-test/
+.pytest_cache/

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifiestos de Carga — presentación del proyecto</title>
+<style>
+:root{--bg:#f6f5f1;--ink:#1b1f2a;--muted:#555b66;--line:#d9d6cc;--card:#fff;--acc:#0f6b5c;--acc2:#c2410c;--fe:#2d56c8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+header h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.lead{font-size:19px;color:var(--muted);max-width:760px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:14px}
+section{margin-top:44px}
+h2{font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lanes{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:18px;align-items:start}
+.lane h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.node{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--bg);border-radius:10px;padding:10px 12px;margin:0 0 10px;font:inherit;cursor:pointer}
+.node strong{display:block;font-size:15px}
+.node span{display:block;font-size:13px;color:var(--muted)}
+.node:hover,.node:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.node[aria-pressed="true"]{background:#e3f1ec;border-color:var(--acc)}
+.node.fe{border-left:6px solid var(--fe)}
+.node.be{border-left:6px solid var(--acc)}
+.node.ext{border-left:6px solid var(--acc2)}
+.flow{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.detail{margin-top:8px;border-top:1px solid var(--line);padding-top:16px;min-height:120px}
+.detail h3{margin:0 0 6px}
+.detail ul{margin:8px 0 0;padding-left:20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.io{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+pre{margin:8px 0 0;background:#1b1f2a;color:#e8e6df;border-radius:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efede6;font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.tablebox{overflow-x:auto}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.lanes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<span class="tag">Proyecto full-stack · Backend + Frontend</span>
+<h1>Manifiestos de Carga</h1>
+<p class="lead">Web app instalable en el celular para subir manifiestos electrónicos de carga (PDF o foto), extraer sus datos automáticamente con OCR, revisarlos en un dashboard y exportarlos a Excel.</p>
+<ul class="chips">
+<li>FastAPI</li><li>SQLite</li><li>pdfplumber + Tesseract OCR</li><li>React + TypeScript + Vite</li><li>PWA</li><li>Docker</li><li>Fly.io</li><li>WhatsApp Cloud API</li>
+</ul>
+</header>
+
+<section>
+<h2>Qué hace</h2>
+<div class="grid3">
+<div class="card"><h3>Lee PDFs y fotos</h3><p>Si el archivo no tiene texto, hace OCR en español, corrige la rotación y lee por mosaicos cuando la foto tiene ruido.</p></div>
+<div class="card"><h3>Extrae los campos del RNDC</h3><p>Número, NIT, empresa, fechas, origen y destino, valores, placa, conductor, titular y SOAT, sin API externa.</p></div>
+<div class="card"><h3>Dashboard y Excel</h3><p>Filtros por fecha, acumulado mensual, reporte por conductor y placa, y exportación a Excel.</p></div>
+<div class="card"><h3>Alertas de SOAT</h3><p>Avisa de pólizas vencidas o por vencer en 30 días, en la app y por WhatsApp.</p></div>
+<div class="card"><h3>Bot de WhatsApp</h3><p>Recibe el manifiesto por chat, lo procesa igual que la web y responde con un resumen.</p></div>
+<div class="card"><h3>Seguro y simple</h3><p>Login con cookie httponly, un solo contenedor y una base SQLite en volumen.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Cómo está construido</h2>
+<p class="sub">Haz clic en un bloque para ver qué hace, qué recibe y qué entrega.</p>
+<div class="diagram">
+<div class="lanes">
+<div class="lane">
+<h4>Entradas</h4>
+<button class="node fe" data-id="pwa"><strong>App web / PWA</strong><span>React + Vite</span></button>
+<button class="node ext" data-id="wa_in"><strong>WhatsApp</strong><span>webhook de Meta</span></button>
+</div>
+<div class="lane">
+<h4>Backend (FastAPI)</h4>
+<button class="node be" data-id="main"><strong>main.py</strong><span>API y programador diario</span></button>
+<button class="node be" data-id="auth"><strong>auth.py</strong><span>login y sesiones</span></button>
+<button class="node be" data-id="service"><strong>manifiesto_service.py</strong><span>ingesta compartida</span></button>
+<button class="node be" data-id="extractor"><strong>extractor.py</strong><span>texto, OCR y campos</span></button>
+<button class="node be" data-id="db"><strong>db.py</strong><span>SQLite</span></button>
+</div>
+<div class="lane">
+<h4>Salidas</h4>
+<button class="node fe" data-id="dash"><strong>Dashboard</strong><span>tabla, acumulado, reporte</span></button>
+<button class="node be" data-id="excel"><strong>excel_export.py</strong><span>archivo .xlsx</span></button>
+<button class="node ext" data-id="wa_out"><strong>whatsapp.py</strong><span>respuestas y alertas</span></button>
+</div>
+</div>
+<p class="flow">Flujo: archivo → <code>main.py</code> → <code>manifiesto_service.py</code> → <code>extractor.py</code> → <code>db.py</code> → dashboard, Excel o respuesta por WhatsApp.</p>
+<div class="legend"><span><i style="background:var(--fe)"></i>Frontend</span><span><i style="background:var(--acc)"></i>Backend</span><span><i style="background:var(--acc2)"></i>Servicio externo</span></div>
+<div class="detail" id="detail" aria-live="polite">
+<h3>Elige un bloque</h3>
+<p class="sub">El detalle aparece aquí, con enlace al código fuente.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Entra y sale</h2>
+<div class="io">
+<div class="card">
+<h3>Entrada: un manifiesto</h3>
+<p>PDF del RNDC o foto (JPG, PNG, WEBP). Fragmento del texto que se extrae:</p>
+<pre>Manifiesto: 10 190217
+Nit: 900.123.456-7
+Fecha de Expedición: 2026/03/07
+VALOR TOTAL DEL VIAJE $1.250.000
+VALOR ANTICIPO $450.000
+Placa ABC123</pre>
+</div>
+<div class="card">
+<h3>Salida: un registro limpio</h3>
+<p>Lo que guarda la base y muestra el dashboard (campos de ejemplo):</p>
+<pre>{
+  "manifiesto_no": "10190217",
+  "nit_empresa": "900.123.456-7",
+  "fecha_expedicion": "2026-03-07",
+  "valor_total": 1250000.0,
+  "valor_anticipo": 450000.0,
+  "placa": "ABC123"
+}</pre>
+</div>
+</div>
+</section>
+
+<section>
+<h2>API</h2>
+<div class="tablebox">
+<table>
+<thead><tr><th>Método</th><th>Ruta</th><th>Uso</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>Inicia sesión</td></tr>
+<tr><td>POST</td><td><code>/api/manifiestos/upload</code></td><td>Sube un PDF o foto y lo procesa</td></tr>
+<tr><td>GET</td><td><code>/api/manifiestos</code></td><td>Lista con filtros por fecha</td></tr>
+<tr><td>GET</td><td><code>/api/manifiestos/report</code></td><td>Totales por conductor y placa</td></tr>
+<tr><td>GET</td><td><code>/api/manifiestos/alertas/soat</code></td><td>SOAT vencidos o por vencer</td></tr>
+<tr><td>PUT / DELETE</td><td><code>/api/manifiestos/{id}</code></td><td>Corrige o borra un manifiesto</td></tr>
+<tr><td>GET</td><td><code>/api/manifiestos/export/excel</code></td><td>Descarga el Excel</td></tr>
+<tr><td>GET / POST</td><td><code>/api/whatsapp/webhook</code></td><td>Verificación y mensajes de WhatsApp</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Correrlo</h2>
+<pre>cp .env.example .env      # cambia ADMIN_PASSWORD
+docker compose up --build # abre http://localhost:8000</pre>
+<p class="sub" style="margin-top:12px">Más opciones en <a href="https://github.com/cterry009/manifiestos-app/blob/HEAD/docs/INSTALACION.md">INSTALACION.md</a> · diseño interno en <a href="https://github.com/cterry009/manifiestos-app/blob/HEAD/docs/ARQUITECTURA.md">ARQUITECTURA.md</a> · <a href="https://github.com/cterry009/manifiestos-app">repositorio</a></p>
+</section>
+
+<footer>Cristian Peña · Licencia MIT</footer>
+</div>
+
+<script>
+var SRC = 'https://github.com/cterry009/manifiestos-app/blob/HEAD/';
+var NODES = {
+  pwa: {t:'App web / PWA', f:'frontend/src/App.tsx', d:'Pantallas de login, subida, edición de campos, dashboard y reporte. Se instala en el celular desde el navegador.', i:'Archivos PDF o fotos y acciones del usuario', o:'Llamadas a /api/* con la cookie de sesión'},
+  wa_in: {t:'WhatsApp (entrada)', f:'backend/main.py', d:'Meta envía al webhook cada mensaje recibido en el número de WhatsApp Business. Si trae un PDF o una foto, se descarga y se procesa.', i:'Mensaje con un documento adjunto', o:'El archivo, hacia manifiesto_service.py'},
+  main: {t:'main.py', f:'backend/main.py', d:'Define todas las rutas de la API con FastAPI, sirve el frontend compilado y programa la revisión diaria de SOAT con APScheduler.', i:'Peticiones HTTP y mensajes del webhook', o:'Respuestas JSON, el Excel y los archivos estáticos'},
+  auth: {t:'auth.py', f:'backend/auth.py', d:'Hash de contraseñas con bcrypt, sesiones con cookie httponly y creación del admin inicial desde ADMIN_USERNAME y ADMIN_PASSWORD.', i:'Usuario y contraseña', o:'Cookie de sesión y usuario actual'},
+  service: {t:'manifiesto_service.py', f:'backend/manifiesto_service.py', d:'Un único camino de ingesta para la web y WhatsApp: guarda el archivo temporal, llama al extractor, revisa duplicados y guarda el registro.', i:'Bytes del archivo y su nombre', o:'El manifiesto guardado, o un aviso de duplicado'},
+  extractor: {t:'extractor.py', f:'backend/extractor.py', d:'Saca el texto del PDF. Si no hay, hace OCR con Tesseract (corrige la rotación y lee por mosaicos). Luego extrae los campos con expresiones regulares ancladas a las etiquetas del RNDC y normaliza montos y fechas.', i:'PDF o imagen', o:'Diccionario de campos (número, NIT, valores, placa, SOAT…)'},
+  db: {t:'db.py', f:'backend/db.py', d:'Esquema y consultas SQLite: manifiestos, usuarios y sesiones. Filtros por fecha, reporte por conductor y placa, y SOAT por vencer. Migraciones aditivas.', i:'Campos a guardar y filtros', o:'Registros y totales'},
+  dash: {t:'Dashboard', f:'frontend/src/components/Dashboard.tsx', d:'Tabla de manifiestos con filtros, acumulado mensual y alertas de SOAT. El reporte por conductor y placa está en Reporte.tsx.', i:'Datos de /api/manifiestos y /report', o:'Vista para el usuario'},
+  excel: {t:'excel_export.py', f:'backend/excel_export.py', d:'Arma un Excel con una hoja de detalle y una de acumulado mensual (cantidad de viajes, valor total y anticipo por mes).', i:'Manifiestos filtrados', o:'Archivo .xlsx para descargar'},
+  wa_out: {t:'whatsapp.py', f:'backend/whatsapp.py', d:'Cliente de WhatsApp Cloud API: descarga los archivos recibidos y envía el resumen de cada manifiesto y la alerta diaria de SOAT.', i:'Texto a enviar y número destino', o:'Mensaje de WhatsApp'}
+};
+var buttons = document.querySelectorAll('.node');
+var detail = document.getElementById('detail');
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+buttons.forEach(function(b){
+  b.setAttribute('aria-pressed','false');
+  b.addEventListener('click', function(){
+    var n = NODES[b.dataset.id];
+    buttons.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    detail.innerHTML = '<h3>'+esc(n.t)+'</h3><p>'+esc(n.d)+'</p><ul><li><strong>Recibe:</strong> '+esc(n.i)+'</li><li><strong>Entrega:</strong> '+esc(n.o)+'</li></ul><p><a href="'+SRC+n.f+'" target="_blank" rel="noopener">Ver el código: '+esc(n.f)+'</a></p>';
+  });
+});
+</script>
+</body>
+</html>
