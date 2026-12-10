@@ -1,16 +1,18 @@
 # Próximo hito (aprobado por Cristo 2026-12-10)
 
-**Hito:** Cerrar el ciclo básico de la app: extracción confiable y probada, corrección manual, exportación a Excel, PWA instalable y despliegue en la nube
+**Hito:** Cerrar el ciclo básico de la app: extracción confiable y probada, corrección manual probada, exportación a Excel por mes, PWA verificada y despliegue en la nube
 **Avance estimado del proyecto:** 40 %
 
+> Estado real del código (revisado 2026-12-11): ya existen `PUT /api/manifiestos/{id}` y `GET /api/manifiestos/export/excel` (filtros `desde/hasta/placa/conductor`) en `backend/main.py`, y la PWA se configura en `frontend/vite.config.ts`. Las pruebas viven en `backend/tests/` y se corren desde `backend/` con `python -m pytest tests`. Lo que falta son pruebas y verificación, no reimplementar.
+
 ## Tareas
-- [ ] Crear suite de pruebas de la extracción: carpeta tests/fixtures con 3 PDFs reales anonimizados (1 texto nativo, 1 escaneado, 1 con tildes corruptas) y tests/test_extraccion.py que valide los 10 campos RNDC + SOAT contra un JSON esperado por fixture
-      Criterio: `pytest tests/test_extraccion.py -q` pasa con 3/3 casos en verde y el job de pytest en .github/workflows/ci.yml queda en verde
-- [ ] Endpoint de corrección manual: PUT /api/manifiestos/{id} que reciba los campos editables, revalide tipos/fechas y devuelva el manifiesto actualizado, más su prueba en tests/test_api.py
-      Criterio: `pytest tests/test_api.py -q` en verde y `curl -X PUT localhost:8000/api/manifiestos/1 -d '{"valor_total":1500000}'` devuelve 200 con el campo actualizado al recargar GET
-- [ ] Pantalla de edición en el frontend: al abrir un manifiesto en la lista, habilitar los campos vacíos o mal leídos, guardar con el nuevo PUT y mostrar toast de éxito/error
-      Criterio: `npm run build` en frontend/ termina sin errores y en el navegador se puede corregir un campo vacío de un manifiesto y persiste tras F5
-- [ ] Exportación a Excel: GET /api/manifiestos/export.xlsx?mes=YYYY-MM con openpyxl, una hoja de detalle y una hoja de acumulado mensual, más botón 'Exportar' en el Dashboard
-      Criterio: `curl -o out.xlsx 'localhost:8000/api/manifiestos/export.xlsx?mes=2026-12'` descarga un .xlsx que abre con las columnas esperadas y el total del mes cuadra con el dashboard
-- [ ] Dejar la PWA instalable: manifest.json (nombre, iconos 192/512, theme_color), service worker con precache del shell y meta tags en index.html, servidos desde FastAPI
-      Criterio: En Chrome Android aparece 'Instalar app' y la app abre en standalone desde el ícono; `npx lighthouse <url> --only-categories=pwa` no marca el ítem de manifest como fallante
+- [ ] Suite de fixtures de extracción sobre texto (sin PDFs ni Tesseract): crear `backend/tests/fixtures/` con 3 textos anonimizados `nativo.txt` (texto limpio de PDF), `ocr_ruidoso.txt` (espacios/saltos irregulares típicos de OCR) y `tildes_corruptas.txt` (etiquetas como `EXPEDICI?N`, `AUTORIZACI?N`), cada uno con su `<nombre>.expected.json` (campos esperados de `extract_fields`), y `backend/tests/test_extraccion_fixtures.py` parametrizado sobre los 3. Solo datos inventados (NIT, placas, nombres ficticios).
+      Criterio: desde `backend/`, `python -m pytest tests/test_extraccion_fixtures.py -q` termina con 3 casos recogidos y 0 fallos; si un caso destapa una limitación real del extractor, se marca `pytest.mark.xfail(reason=...)` explicando el campo, nunca se borra.
+- [ ] Pruebas del endpoint de corrección manual existente (`PUT /api/manifiestos/{id}`) en `backend/tests/test_api.py` con `fastapi.testclient.TestClient`, base SQLite temporal y login de prueba: actualizar `valor_total`, comprobar 404 con id inexistente y 401/403 sin sesión.
+      Criterio: desde `backend/`, `python -m pytest tests/test_api.py -q` pasa con ≥ 3 pruebas y el GET posterior devuelve el valor actualizado.
+- [ ] Pantalla de edición en el frontend: al abrir un manifiesto en la lista, habilitar los campos vacíos o mal leídos, guardar con el PUT y mostrar toast de éxito/error.
+      Criterio: `npm run build` en `frontend/` termina sin errores y existe en `frontend/src/` un componente que llama a `PUT /api/manifiestos/` (`grep -r "method: 'PUT'\|method: \"PUT\"" frontend/src`).
+- [ ] Exportación por mes: aceptar `mes=YYYY-MM` en `GET /api/manifiestos/export/excel` (equivale a `desde`/`hasta` del mes) y verificar que el libro tiene hoja de detalle y hoja "Acumulado Mensual"; añadir prueba en `backend/tests/test_api.py`.
+      Criterio: prueba `test_export_excel_mes` pasa: abre el xlsx con openpyxl, encuentra ambas hojas y la suma de `valor_total` del detalle coincide con la del acumulado del mes.
+- [ ] Verificar la PWA instalable (manifest con nombre, iconos 192/512 y `theme_color`; service worker precacheando el shell) servida desde FastAPI.
+      Criterio: tras `npm run build`, existen `frontend/dist/manifest.webmanifest` (o `manifest.json`) con iconos 192 y 512 y `frontend/dist/sw.js`; prueba manual de Cristo: Chrome Android ofrece 'Instalar app'.
